@@ -2,6 +2,7 @@ package SourcePackage;
 
 import java.util.LinkedList;
 
+
 public class InvertedIndexBasic {
 
     private LinkedListOrderedUnique<Term> termList;
@@ -13,6 +14,7 @@ public class InvertedIndexBasic {
     public LinkedListOrderedUnique getTermList() {
         return termList;
     }
+
 
     public void add(String pTerm, String pDocument) {
 

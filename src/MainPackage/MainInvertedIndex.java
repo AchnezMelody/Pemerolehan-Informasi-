@@ -2,7 +2,7 @@ package MainPackage;
 
 import SourcePackage.InvertedIndexBasic;
 import SourcePackage.ReadFileCorpus;
-
+import SourcePackage.InvertedIndexBasic;
 public class MainInvertedIndex {
 
     public static void main(String[] args) {
@@ -13,5 +13,6 @@ public class MainInvertedIndex {
 
         // Cetak hasil inverted index
         System.out.println(cobaList);
+        
     }
 }
