@@ -3,7 +3,7 @@ package SourcePackage;
 import org.apache.lucene.analysis.TokenStream;
 import org.apache.lucene.analysis.tokenattributes.CharTermAttribute;
 import org.apache.lucene.analysis.id.IndonesianAnalyzer;
-import java.utill.LinkedList;
+import java.util.LinkedList;
 import java.io.StringReader;
 public class IndonesiaSS {
         public LinkedList<String> proses(String text){
