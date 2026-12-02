@@ -2,7 +2,6 @@ package MainPackage;
 
 import SourcePackage.InvertedIndexBasic;
 import SourcePackage.ReadFileCorpus;
-import SourcePackage.InvertedIndexBasic;
 public class MainInvertedIndex {
 
     public static void main(String[] args) {
