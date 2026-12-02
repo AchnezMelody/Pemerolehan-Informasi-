@@ -1,34 +1,25 @@
 package SourcePackage;
 
 import java.util.LinkedList;
-import org.apache.lucene.analysis.TokenStream;
-import org.apache.lucene.analysis.tokenattributes.CharTermAttribute;
-import org.apache.lucene.analysis.id.IndonesianAnalyzer;
-import java.io.StringReader;
+import org.apache.lucene.analysis.id.IndonesianStemmer;
 
 public class Search {
     private InvertedIndexBasic invertedIndex;
-
-    public LinkedList<String> proses(String text){
-            LinkedList<String> hasil = new LinkedList<>();
-            IndonesianAnalyzer analyzer = new IndonesianAnalyzer();
-            TokenStream tokenStream = analyzer.tokenStream("content", new StringReader(text));
-            CharTermAttribute charTermAttribute = tokenStream.addAttribute(CharTermAttribute.class);
-            tokenStream.reset();
-            while (tokenStream.incrementToken()) {
-                String token = charTermAttribute.toString();
-                hasil.add(token);
-            }
-            tokenStream.end();
-            tokenStream.close();
-            analyzer.close();
-
-            return hasil;
-        }
+    private IndonesianStemmer stemmer = new IndonesianStemmer();
+    private LinkedList<String> stopword = new LinkedList<String>(
+            java.util.Arrays.asList("yang", "di", "ke", "dari", "dan", "atau",
+                    "untuk", "dengan", "pada", "adalah", "ini", "itu"));
 
     public Search(InvertedIndexBasic invertedIndex) {
         this.invertedIndex = invertedIndex;
     }
+
+    private String preprocessing(String input) {
+        char[] chars = input.toCharArray();
+        int len = stemmer.stem(chars, chars.length, true);
+        return new String(chars, 0, len);
+    }
+
     public void searchAnd(String query) {
         if (query == null || query.trim().isEmpty()) {
             System.out.println("Keyword kosong.");
@@ -42,18 +33,28 @@ public class Search {
             if (key.isEmpty()) {
                 continue;
             }
-
-            Term found = invertedIndex.getTermList().get(new Term(key));
-            if (found == null) {
-                System.out.println("Tidak ada dokumen yang memuat semua keyword: \"" + query + "\"");
-                return;
+            if (stopword.contains(key)) {
+                continue;
             }
 
-            // Ambil daftar nama dokumen untuk term saat ini
-//            LinkedList<String> docsSaatIni = new LinkedList<>();
+            String preprocessedKey = preprocessing(key);
+
+            // Ambil dokumen dari semua term yang kata dasarnya sama
             LinkedList<String> docsSaatIni = new LinkedList<String>();
-            for (Document d : found.getDocumentList()) {
-                docsSaatIni.add(d.getDocument());
+            for (Term t : invertedIndex.getTermList()) {
+                if (preprocessedKey.equals(preprocessing(t.getTerm()))) {
+                    for (Document d : t.getDocumentList()) {
+                        String nama = d.getDocument();
+                        if (!docsSaatIni.contains(nama)) {
+                            docsSaatIni.add(nama);
+                        }
+                    }
+                }
+            }
+
+            if (docsSaatIni.isEmpty()) {
+                System.out.println("Tidak ditemukan dokumen yang memuat semua keyword: \"" + query + "\"");
+                return;
             }
 
             if (hasilDokumen == null) {
