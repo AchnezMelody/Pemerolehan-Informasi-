@@ -11,21 +11,15 @@ public class MainInvertedIndex {
     public static void main(String[] args) {
         String path = "Koleksi";
 
-        // 1. Bangun index dari folder
+        // 1. Bangun index 
         ReadFileCorpus reader = new ReadFileCorpus(path);
         InvertedIndexBasic cobaList = reader.loadIndex();
 
-        // 2. Cetak hasil inverted index
-        System.out.println(cobaList);
-
-        // 3. Siapkan pencarian (index diserahkan ke Search)
+        // 2. Proses pencarian 
         Search search = new Search(cobaList);
-
-        // 4. Cari berdasarkan input keyboard
         Scanner sc = new Scanner(System.in);
         System.out.print("Masukkan keyword: ");
         String query = sc.nextLine();
-
         search.searchAnd(query);
     }
 }

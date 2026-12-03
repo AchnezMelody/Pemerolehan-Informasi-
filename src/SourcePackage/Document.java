@@ -14,7 +14,7 @@ public class Document implements Comparable<Document> {
     public String getDocument() {
         return document;
     }
-
+    //CompareTo digunakan untuk membandingkan dua dokumen berdasarkan nama dokumen (document)
     public int compareTo(Document o) {
         return document.compareTo(o.document);
     }
