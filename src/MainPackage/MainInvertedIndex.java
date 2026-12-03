@@ -9,7 +9,7 @@ import SourcePackage.Search;
 public class MainInvertedIndex {
 
     public static void main(String[] args) {
-        String path = "../Koleksi";
+        String path = "Koleksi";
 
         // 1. Bangun index dari folder
         ReadFileCorpus reader = new ReadFileCorpus(path);
