@@ -1,89 +1,52 @@
 package SourcePackage;
 
-import java.util.LinkedList;
-
-
+// Membuat cetakan (class) untuk menyusun daftar indeks kata dan dokumennya
 public class InvertedIndexBasic {
 
+    // Menyimpan daftar kata (Term) yang otomatis terurut dan tidak boleh kembar
     protected LinkedListOrderedUnique<Term> termList;
 
+    // Pembuat objek awal yang langsung menyiapkan wadah daftar kata kosong
     public InvertedIndexBasic() {
-        termList = new LinkedListOrderedUnique<Term>();
+        // Membuat wadah daftar kata baru
+        termList = new LinkedListOrderedUnique<>();
     }
 
+    // Fungsi untuk mengambil dan melihat seluruh isi daftar kata
     public LinkedListOrderedUnique<Term> getTermList() {
+        // Mengembalikan daftar kata yang tersimpan
         return termList;
     }
 
+    // Fungsi untuk memasukkan pasangan kata (pTerm) dan asal dokumennya (pDocument)
     public void add(String pTerm, String pDocument) {
+        // Mencari apakah kata tersebut sudah ada di dalam daftar sebelumnya
+        Term term = termList.get(new Term(pTerm));
 
-        // cari pTerm dalam Term list
-        Term vTerm = termList.get(new Term(pTerm));
-        // Jika term belum ada
-        if (vTerm == null) {
-            // Buat simpul Term list
-            Term oTerm = new Term(pTerm);
-            // tambahkan simpul document ke documentList dari oTerm
-            oTerm.addDocument(pDocument);
-            // Tambahkan term object oTerm baru pertama ke termList;
-            termList.addSort(oTerm);
-        } // Jika term sudah ada
-        else {
-            // tambahkan simpul document ke documentList dari pTerm
-            vTerm.addDocument(pDocument);
+        // Jika kata belum ada di daftar (hasil pencarian kosong/null)
+        if (term == null) {
+            // Membuat data kata baru
+            term = new Term(pTerm);
+            // Memasukkan kata baru ke daftar sekaligus mengurutkannya sesuai abjad
+            termList.addSort(term);
         }
+
+        // Mencatat nama dokumen ke dalam data kata tersebut (baik kata baru maupun lama)
+        term.addDocument(pDocument);
     }
 
+    // Menandakan fungsi bawaan Java di bawah ini ditulis ulang sesuai kebutuhan
     @Override
+    // Fungsi agar seluruh isi daftar kata bisa diubah menjadi teks rapi saat dicetak
     public String toString() {
+        // Menyiapkan alat bantu untuk menggabungkan banyak teks agar lebih ringan
         StringBuilder sb = new StringBuilder();
-        for (Term t : termList) {          // LinkedList sudah Iterable
-            sb.append(t.toString()).append("\n");
+        // Mengulang/mengecek satu per satu setiap kata (t) yang ada di dalam daftar
+        for (Term t : termList) {
+            // Menempelkan teks kata tersebut lalu menambahkan baris baru (enter)
+            sb.append(t).append("\n");
         }
+        // Mengembalikan seluruh teks yang sudah digabungkan
         return sb.toString();
     }
-
-//     public void searchAnd(String query) {
-//         if (query == null || query.trim().isEmpty()) {
-//             System.out.println("Keyword kosong.");
-//             return;
-//         }
-
-//         String[] keywords = query.toLowerCase().split("[^a-z0-9]+");
-//         LinkedList<String> hasilDokumen = null;
-
-//         for (String key : keywords) {
-//             if (key.isEmpty()) {
-//                 continue;
-//             }
-
-//             Term found = termList.get(new Term(key));
-//             if (found == null) {
-//                 System.out.println("Tidak ada dokumen yang memuat semua keyword: \"" + query + "\"");
-//                 return;
-//             }
-
-//             // Ambil daftar nama dokumen untuk term saat ini
-// //            LinkedList<String> docsSaatIni = new LinkedList<>();
-//             LinkedList<String> docsSaatIni = new LinkedList<String>();
-//             for (Document d : found.getDocumentList()) {
-//                 docsSaatIni.add(d.getDocument());
-//             }
-
-//             if (hasilDokumen == null) {
-//                 hasilDokumen = new LinkedList<String>(docsSaatIni);
-//             } else {
-//                 // Simpan hanya dokumen yang ada di kedua daftar (irisan / AND)
-//                 hasilDokumen.retainAll(docsSaatIni);
-//             }
-//         }
-
-//         if (hasilDokumen == null || hasilDokumen.isEmpty()) {
-//             System.out.println("Tidak ada dokumen yang cocok untuk \"" + query + "\".");
-//         } else {
-//             System.out.println("Dokumen yang memuat semua keyword \"" + query + "\": " + hasilDokumen);
-//         }
-    // }
 }
-
-
