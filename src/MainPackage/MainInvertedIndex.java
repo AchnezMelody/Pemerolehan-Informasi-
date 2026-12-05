@@ -16,7 +16,7 @@ public class MainInvertedIndex {
         InvertedIndexBasic cobaList = reader.loadIndex();
 
         // 2. Cetak hasil inverted index
-        System.out.println(cobaList);
+        // System.out.println(cobaList);
 
         // 3. Siapkan pencarian (index diserahkan ke Search)
         Search search = new Search(cobaList);
