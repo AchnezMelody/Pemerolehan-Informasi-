@@ -7,7 +7,7 @@ import SourcePackage.ReadFileCorpus;
 import SourcePackage.Search;
 
 public class MainInvertedIndex {
-
+ 
     public static void main(String[] args) { // Titik awal eksekusi saat program pertama kali dijalankan
         String path = "Koleksi"; // Menyimpan nama folder tempat kumpulan file dokumen berada
 
@@ -21,6 +21,5 @@ public class MainInvertedIndex {
         System.out.print("Masukkan keyword: "); // Menampilkan teks perintah input di layar tanpa pindah baris
         String query = sc.nextLine(); // Membaca satu baris penuh kata kunci yang diketik oleh user
         search.searchAnd(query); // Mencari dokumen yang memuat semua kata kunci tersebut (pencarian AND)();
-        search.searchAnd(query);
     }
 }
