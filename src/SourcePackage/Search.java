@@ -60,7 +60,7 @@ public class Search {
         // Mengecek jika kata kunci pencarian kosong atau hanya berisi spasi
         if (query == null || query.trim().isEmpty()) {
             // Menampilkan pesan peringatan di layar
-            System.out.println("Keyword kosong.");
+            System.out.println("Keyword kosong");
             // Menghentikan proses pencarian
             return;
         }

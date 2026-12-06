@@ -36,15 +36,15 @@ public class InvertedIndexBasic {
     }
 
     // Menandakan fungsi bawaan Java di bawah ini ditulis ulang sesuai kebutuhan
-    @Override
     // Fungsi agar seluruh isi daftar kata bisa diubah menjadi teks rapi saat dicetak
+    @Override
     public String toString() {
         // Menyiapkan alat bantu untuk menggabungkan banyak teks agar lebih ringan
         StringBuilder sb = new StringBuilder();
-        // Mengulang/mengecek satu per satu setiap kata (t) yang ada di dalam daftar
+        // Mengulang/mengecek satu per satu setiap kata (t) yang ada di dalam daftar (LinkedList sudah Iterable)
         for (Term t : termList) {
-            // Menempelkan teks kata tersebut lalu menambahkan baris baru (enter)
-            sb.append(t).append("\n");
+            // Memanggil toString() milik Term, lalu menambahkan baris baru (enter)
+            sb.append(t.toString()).append("\n");
         }
         // Mengembalikan seluruh teks yang sudah digabungkan
         return sb.toString();
